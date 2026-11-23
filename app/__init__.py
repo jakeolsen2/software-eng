@@ -12,8 +12,8 @@ def create_app(config_class=Config):
     db.init_app(app)
 
     with app.app_context():
-        # Ensures models are registered before creating tables.
-        # No models yet, so this currently does nothing.
+        from app import models
+
         db.create_all()
 
     return app
