@@ -1,0 +1,85 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f5f2;
+    color: #2b2b2b;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #2f6b4f;
+    padding: 0.75rem 1.5rem;
+    color: white;
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.navbar-links a:hover {
+    text-decoration: underline;
+}
+
+.container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.flash-messages {
+    margin-bottom: 1rem;
+}
+
+.flash {
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.flash-success {
+    background-color: #d8f0df;
+    color: #1f5c38;
+    border: 1px solid #a9ddba;
+}
+
+.flash-error {
+    background-color: #fbdede;
+    color: #8c2626;
+    border: 1px solid #f3b3b3;
+}
+
+.flash-info {
+    background-color: #ddeefb;
+    color: #1f4f73;
+    border: 1px solid #a9d0ec;
+}
+
+.flash-warning {
+    background-color: #fff3cd;
+    color: #7a5b00;
+    border: 1px solid #ffe08a;
+}
+
+.page-heading {
+    margin-top: 0;
+}

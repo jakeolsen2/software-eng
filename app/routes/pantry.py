@@ -2,7 +2,7 @@ from flask import Blueprint, jsonify, request
 
 from app.models import PantryItem
 
-pantry_bp = Blueprint("pantry", __name__, url_prefix="/pantry")
+pantry_bp = Blueprint("pantry_api", __name__, url_prefix="/api/pantry")
 
 
 @pantry_bp.route("", methods=["GET"])

@@ -2,7 +2,7 @@ from flask import Blueprint, jsonify, request
 
 from app.models import FavoriteRecipe
 
-favorites_bp = Blueprint("favorites", __name__, url_prefix="/favorites")
+favorites_bp = Blueprint("favorites_api", __name__, url_prefix="/api/favorites")
 
 
 @favorites_bp.route("", methods=["GET"])

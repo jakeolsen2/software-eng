@@ -3,7 +3,7 @@ from flask import Blueprint, jsonify
 from app.mealdb import MealDBError, search_by_pantry
 from app.models import PantryItem
 
-search_bp = Blueprint("search", __name__, url_prefix="/search")
+search_bp = Blueprint("search_api", __name__, url_prefix="/api/search")
 
 
 @search_bp.route("", methods=["GET"])
