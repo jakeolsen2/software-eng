@@ -42,10 +42,12 @@
         <div class="recipe-grid">
             {% for recipe in recipes %}
                 <div class="recipe-card">
-                    {% if recipe.strMealThumb %}
-                        <img src="{{ recipe.strMealThumb }}" alt="{{ recipe.strMeal }}">
-                    {% endif %}
-                    <h2>{{ recipe.strMeal }}</h2>
+                    <a href="{{ url_for('pages.recipe_detail', recipe_id=recipe.idMeal) }}" class="recipe-card-link">
+                        {% if recipe.strMealThumb %}
+                            <img src="{{ recipe.strMealThumb }}" alt="{{ recipe.strMeal }}">
+                        {% endif %}
+                        <h2>{{ recipe.strMeal }}</h2>
+                    </a>
 
                     {% if recipe.idMeal in favorite_recipe_ids %}
                         <button type="button" class="saved" disabled>Saved</button>

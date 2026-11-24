@@ -96,3 +96,7 @@ class FavoriteRecipe(db.Model):
         db.session.delete(favorite)
         db.session.commit()
         return True
+
+    @classmethod
+    def is_favorite(cls, recipe_id):
+        return cls.query.filter_by(recipe_id=recipe_id).first() is not None

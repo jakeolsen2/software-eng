@@ -9,10 +9,12 @@
         <div class="recipe-grid">
             {% for favorite in favorites %}
                 <div class="recipe-card">
-                    {% if favorite.image_url %}
-                        <img src="{{ favorite.image_url }}" alt="{{ favorite.title }}">
-                    {% endif %}
-                    <h2>{{ favorite.title }}</h2>
+                    <a href="{{ url_for('pages.recipe_detail', recipe_id=favorite.recipe_id) }}" class="recipe-card-link">
+                        {% if favorite.image_url %}
+                            <img src="{{ favorite.image_url }}" alt="{{ favorite.title }}">
+                        {% endif %}
+                        <h2>{{ favorite.title }}</h2>
+                    </a>
                     <form method="post" action="{{ url_for('pages.delete_favorite', favorite_id=favorite.id) }}">
                         <button type="submit" class="danger">Remove</button>
                     </form>

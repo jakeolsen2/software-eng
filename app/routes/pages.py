@@ -2,7 +2,13 @@
 
 from flask import Blueprint, flash, jsonify, redirect, render_template, request, url_for
 
-from app.mealdb import MealDBError, search_by_pantry, search_ingredient_names
+from app.mealdb import (
+    MealDBError,
+    extract_ingredients,
+    get_recipe_details,
+    search_by_pantry,
+    search_ingredient_names,
+)
 from app.models import FavoriteRecipe, PantryFullError, PantryItem
 
 pages_bp = Blueprint("pages", __name__)
@@ -75,6 +81,25 @@ def search_page():
         max_items=PantryItem.MAX_ITEMS,
         recipes=recipes,
         favorite_recipe_ids=favorite_recipe_ids,
+    )
+
+
+@pages_bp.route("/recipes/<recipe_id>")
+def recipe_detail(recipe_id):
+    try:
+        recipe = get_recipe_details(recipe_id)
+    except MealDBError:
+        flash("Couldn't reach the recipe service. Try again shortly.", "error")
+        return redirect(url_for("pages.search_page"))
+
+    if recipe is None:
+        flash("That recipe couldn't be found.", "error")
+        return redirect(url_for("pages.search_page"))
+
+    is_favorite = FavoriteRecipe.is_favorite(recipe_id)
+    ingredients = extract_ingredients(recipe)
+    return render_template(
+        "recipe_detail.html", recipe=recipe, ingredients=ingredients, is_favorite=is_favorite
     )
 
 

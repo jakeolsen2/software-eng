@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ recipe.strMeal }} - Recipe Finder{% endblock %}
+
+{% block content %}
+    <a href="{{ url_for('pages.search_page') }}">&larr; Back to search</a>
+
+    <h1 class="page-heading">{{ recipe.strMeal }}</h1>
+    <p class="recipe-meta">
+        {% if recipe.strCategory %}{{ recipe.strCategory }}{% endif %}
+        {% if recipe.strArea %} &middot; {{ recipe.strArea }}{% endif %}
+    </p>
+
+    {% if recipe.strMealThumb %}
+        <img class="recipe-detail-image" src="{{ recipe.strMealThumb }}" alt="{{ recipe.strMeal }}">
+    {% endif %}
+
+    {% if is_favorite %}
+        <button type="button" class="saved" disabled>Saved</button>
+    {% else %}
+        <form method="post" action="{{ url_for('pages.add_favorite') }}">
+            <input type="hidden" name="recipe_id" value="{{ recipe.idMeal }}">
+            <input type="hidden" name="title" value="{{ recipe.strMeal }}">
+            <input type="hidden" name="image_url" value="{{ recipe.strMealThumb }}">
+            <button type="submit">Save to favorites</button>
+        </form>
+    {% endif %}
+
+    {% if ingredients %}
+        <h2>Ingredients</h2>
+        <ul class="ingredient-list">
+            {% for name, measure in ingredients %}
+                <li>{{ measure }} {{ name }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if recipe.strInstructions %}
+        <h2>Instructions</h2>
+        <p class="recipe-instructions">{{ recipe.strInstructions }}</p>
+    {% endif %}
+
+    {% if recipe.strYoutube %}
+        <p><a href="{{ recipe.strYoutube }}" target="_blank" rel="noopener">Watch on YouTube</a></p>
+    {% endif %}
+{% endblock %}
