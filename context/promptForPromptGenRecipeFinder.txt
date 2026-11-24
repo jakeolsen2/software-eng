@@ -1,0 +1,49 @@
+### CRITICAL REQUIREMENTS ###
+You are an expert Python/Flask programmer
+
+CRITICAL: Create detailed Module of Thought prompts in a "prompts/" dir for an AI coding
+agent to build the Recipe Finder Flask application as described in the attached files
+RecipeFinderReqPrompt.txt and GUI_mockups.md
+CRITICAL: Create a master context prompt (00) that establishes persistent facts which apply
+across every later prompt: the fixed technology choices (Flask app factory, Flask-SQLAlchemy,
+TheMealDB API, Jinja templates, pytest), the fixed project layout, and the non-negotiable
+architecture rules (all TheMealDB access confined to one module and wrapped in one custom
+exception type; business logic lives on model classmethods and the service module, never
+inline in route handlers; every model exposes a to_dict() method)
+CRITICAL: Create one prompt per build phase from RecipeFinderReqPrompt.txt, in dependency
+order: application skeleton, data layer, MealDB service module, routes, shared base
+template, individual pages, recipe detail view, pytest suite
+CRITICAL: Order the prompts so that no prompt depends on a deliverable introduced by a later
+prompt (data layer before the service module; the service module and data layer before
+routes; routes before any template work; the shared base template before individual pages;
+the completed application before the test suite)
+
+### In each prompt use: ###
+
+Sandwich Method: Critical requirements placed at the beginning and end of each prompt
+
+Attention Anchoring: Explicit "MANDATORY" and "CRITICAL" directives throughout
+
+Visual Emphasis: Strategic use of bold text, code blocks, and structured formatting
+
+Clear Delimiters: Distinct sections with ### headers and numbered subsections
+
+Selective Context: Focused information relevant to each specific increment only — do not
+repeat the full requirements document inside every prompt
+
+Each prompt must specify, at minimum: the required structure/behavior for that increment, any
+constraints carried over from the master context, the concrete deliverables expected, and a
+verification section describing how to confirm the increment actually works before moving to
+the next prompt.
+
+### Do not include ###
+
+Do not create a prompt describing an MVC/Swing-style architecture summary — this project is a
+Flask web application, not a desktop MVC GUI, so that kind of reference document does not
+apply here. Do not create a prompt-generation methodology document; the Module of Thought
+technique itself only needs to be applied, not re-explained.
+
+### CRITICAL REQUIREMENTS (REPEAT) ###
+Produce the master context prompt first, then exactly one prompt per build phase, in
+dependency order, each following the Sandwich Method with MANDATORY/CRITICAL directives at
+both the beginning and the end of the prompt.

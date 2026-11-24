@@ -1,0 +1,107 @@
+Requirements for Recipe Finder Flask Application
+
+### Requirements ###
+
+Develop a Flask web application called "Recipe Finder" that helps a user find recipes they
+can make using ingredients they already have on hand, using TheMealDB API as the external
+recipe data source.
+
+The project should be organized into three top-level folders: app/, tests/, docs/.
+
+Phase 1 - Application skeleton
+
+The app should be structured using the application factory pattern (a create_app function)
+so it can be started from a single run script. Configuration values (secret key, database
+connection info, MealDB API key) must live in one central settings location, loaded from
+environment variables with safe local defaults rather than hardcoded inline. At this stage
+the app should do nothing except start successfully and establish a working connection to a
+database. No routes, templates, or pages should exist yet.
+
+Phase 2 - Data layer
+
+Add a PantryItem model representing an ingredient the user currently has on hand; it holds a
+name and a quantity. Add a FavoriteRecipe model representing a recipe the user has saved; it
+caches the recipe's id, title, and image so the recipe can be displayed again later without
+calling the MealDB API a second time. Both models need a to_dict() method that converts a
+record into a plain dictionary, for reuse later in templates and tests.
+
+Phase 3 - Recipe service module
+
+All code that talks to TheMealDB API must live in its own module, kept separate from the
+route handlers, so that HTTP/API concerns are not mixed into request handling (single
+responsibility principle). One function should take a list of ingredient names and return
+matching recipes. Note that TheMealDB's free tier only accepts one ingredient per request,
+so matching against several ingredients at once requires calling the API once per ingredient
+and combining the results afterward. A second function should take a single recipe ID and
+return that recipe's full details. Any failure while talking to the API (network error, bad
+response, malformed JSON) must be caught and converted into one single custom exception type
+owned by this module, instead of letting raw network/library exceptions escape it.
+
+Phase 4 - Routes
+
+Add a home route. Add a pantry route that supports listing, adding, and deleting ingredients.
+Add a search route that reads the current pantry contents and calls the recipe service to
+find matching recipes. Add a favorites route that supports listing, adding, and deleting
+saved recipes. Business logic (validation, persistence, orchestration) must live in the
+models and the service module, not inline inside the route handlers; routes should mainly
+translate incoming HTTP requests into calls against those layers, and translate the results
+back into a response. Explicitly handle the edge cases of searching with an empty pantry and
+the recipe service being unreachable or failing; both must degrade gracefully with a clear
+message rather than an unhandled error.
+
+Phase 5 - Shared front-end layout
+
+Introduce one base template shared by every page. It must contain a navigation bar linking
+to the dashboard, pantry, search, and favorites pages, and a dedicated area where flash
+messages are displayed. Every page must extend this base template so the whole application
+has one consistent look and feel across pages (layout, colors, spacing).
+
+Phase 6 - Individual pages
+
+Build out a dashboard page, a pantry page for adding and deleting ingredients, a search
+results page that displays matching recipes as cards (each with an option to save that
+recipe to favorites), and a favorites page that lists saved recipes with an option to remove
+them. Each of these pages must be wired to the routes created in Phase 4 and built on the
+shared base template from Phase 5.
+
+Phase 7 - Recipe detail view
+
+Each recipe card shown in the search results must be clickable and open a dedicated view
+with that recipe's full details (image, ingredient list, instructions, etc.). The option to
+save the recipe to favorites must also be available from that detail view, not only from the
+search results card.
+
+Phase 8 - Automated tests
+
+Add pytest coverage for the models, the recipe service module, and the routes end to end.
+Real network calls to TheMealDB must be mocked out. Tests must run against an in-memory
+database rather than the project's real local database.
+
+### Process ###
+
+Work through the phases in the order listed above, since each one depends on the work done in
+the phases before it: the data layer before the service module, the service module before
+the routes, the routes before any templates, the shared layout before the individual pages,
+and the finished application before the test suite. Within each phase:
+
+1. Confirm scope before writing code. Call out any assumption being made (storage choice,
+   whether an endpoint should respond with JSON or HTML, library choices, etc.) if it would
+   meaningfully affect a later phase, rather than guessing silently.
+2. Implement the smallest version that satisfies the stated requirement for that phase; do
+   not add pages, fields, or functionality that were not asked for.
+3. After implementing a phase, verify the change actually behaves as intended (exercise it
+   directly) before moving on to the next phase.
+4. Keep responsibilities separated throughout: database models own persistence and their own
+   validation rules, the MealDB module owns everything related to talking to the external
+   API, and routes stay thin, coordinating between the two layers and translating to and from
+   HTTP.
+
+### Notes on external dependencies ###
+
+Recipe data source: TheMealDB API (https://www.themealdb.com/api.php). The free test API key
+only supports filtering recipes by a single ingredient per call, which directly affects how
+Phase 3's ingredient-matching function needs to be implemented.
+
+Database: no specific engine is mandated. Choose something simple to set up that still
+supports multiple related models (pantry items, favorite recipes), configurable through the
+settings from Phase 1 rather than hardcoded.
