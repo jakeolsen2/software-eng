@@ -83,3 +83,194 @@ body {
 .page-heading {
     margin-top: 0;
 }
+
+/* Dashboard stat cards */
+
+.stat-cards {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 180px;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2f6b4f;
+}
+
+.stat-label {
+    color: #555;
+}
+
+/* Forms */
+
+.inline-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.inline-form input {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    background-color: #2f6b4f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #255a41;
+}
+
+button.danger {
+    background-color: #a33a3a;
+}
+
+button.danger:hover {
+    background-color: #872f2f;
+}
+
+button.saved {
+    background-color: #999;
+    cursor: default;
+}
+
+/* Ingredient chips */
+
+.ingredient-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1rem;
+}
+
+.chip {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 999px;
+    padding: 0.3rem 0.4rem 0.3rem 0.9rem;
+}
+
+.chip form {
+    display: inline;
+}
+
+.chip-remove {
+    background: none;
+    border: none;
+    color: #a33a3a;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0.1rem 0.4rem;
+    cursor: pointer;
+}
+
+.chip-remove:hover {
+    background: #fbdede;
+}
+
+/* Ingredient picker + autocomplete */
+
+.ingredient-picker {
+    position: relative;
+    max-width: 400px;
+    margin-bottom: 1rem;
+}
+
+.ingredient-picker form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.ingredient-picker input {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.suggestions-dropdown {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    z-index: 10;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.suggestions-dropdown:empty {
+    border: none;
+}
+
+.suggestions-dropdown li {
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+}
+
+.suggestions-dropdown li:hover {
+    background-color: #eef5f0;
+}
+
+.max-items-message {
+    color: #7a5b00;
+    margin-top: 0.5rem;
+}
+
+/* Recipe cards */
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+}
+
+.recipe-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.recipe-card img {
+    width: 100%;
+    border-radius: 4px;
+}
+
+.recipe-card h2 {
+    font-size: 1.1rem;
+    margin: 0;
+}

@@ -11,7 +11,6 @@
         <span class="navbar-brand">Recipe Finder</span>
         <ul class="navbar-links">
             <li><a href="{{ url_for('pages.dashboard') }}">Dashboard</a></li>
-            <li><a href="{{ url_for('pages.pantry_page') }}">Pantry</a></li>
             <li><a href="{{ url_for('pages.search_page') }}">Search</a></li>
             <li><a href="{{ url_for('pages.favorites_page') }}">Favorites</a></li>
         </ul>
@@ -31,5 +30,6 @@
         {% block content %}{% endblock %}
     </main>
 
+    {% block scripts %}{% endblock %}
 </body>
 </html>

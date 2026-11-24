@@ -1,18 +1,22 @@
 from app.extensions import db
 
 
+class PantryFullError(Exception):
+    """Raised when trying to add more than PantryItem.MAX_ITEMS ingredients."""
+
+
 class PantryItem(db.Model):
     __tablename__ = "pantry_items"
 
+    MAX_ITEMS = 5
+
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(120), nullable=False)
-    quantity = db.Column(db.String(50), nullable=False)
+    name = db.Column(db.String(120), nullable=False, unique=True)
 
     def to_dict(self):
         return {
             "id": self.id,
             "name": self.name,
-            "quantity": self.quantity,
         }
 
     @classmethod
@@ -20,11 +24,23 @@ class PantryItem(db.Model):
         return cls.query.all()
 
     @classmethod
-    def add(cls, name, quantity):
-        item = cls(name=name, quantity=quantity)
+    def add(cls, name):
+        name = name.strip()
+
+        existing = cls.query.filter_by(name=name).first()
+        if existing is not None:
+            return existing, False
+
+        if cls.query.count() >= cls.MAX_ITEMS:
+            raise PantryFullError(
+                f"You can only have up to {cls.MAX_ITEMS} ingredients. "
+                "Remove one before adding another."
+            )
+
+        item = cls(name=name)
         db.session.add(item)
         db.session.commit()
-        return item
+        return item, True
 
     @classmethod
     def delete(cls, item_id):

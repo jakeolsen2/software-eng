@@ -5,4 +5,17 @@
 {% block content %}
     <h1 class="page-heading">Dashboard</h1>
     <p>Welcome to Recipe Finder. Use the navigation above to manage your pantry, search for recipes, and view your favorites.</p>
+
+    <div class="stat-cards">
+        <div class="stat-card">
+            <span class="stat-number">{{ pantry_count }}</span>
+            <span class="stat-label">Ingredients selected</span>
+            <a href="{{ url_for('pages.search_page') }}">Add ingredients &amp; search recipes</a>
+        </div>
+        <div class="stat-card">
+            <span class="stat-number">{{ favorite_count }}</span>
+            <span class="stat-label">Saved favorites</span>
+            <a href="{{ url_for('pages.favorites_page') }}">View favorites</a>
+        </div>
+    </div>
 {% endblock %}

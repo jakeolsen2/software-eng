@@ -8,6 +8,9 @@ class MealDBError(Exception):
     pass
 
 
+_ingredient_name_cache = None
+
+
 def _get(path, params=None):
     base_url = current_app.config["MEALDB_BASE_URL"]
     api_key = current_app.config["MEALDB_API_KEY"]
@@ -49,6 +52,30 @@ def search_by_pantry(ingredient_names):
         raise ValueError("Pantry is empty. Add ingredients before searching.")
 
     return find_recipes_by_ingredients(ingredient_names)
+
+
+def list_all_ingredients():
+    """Every ingredient name TheMealDB knows about, cached after the first call."""
+    global _ingredient_name_cache
+
+    if _ingredient_name_cache is None:
+        data = _get("list.php", params={"i": "list"})
+        meals = data.get("meals") or []
+        _ingredient_name_cache = sorted(
+            meal["strIngredient"] for meal in meals if meal.get("strIngredient")
+        )
+
+    return _ingredient_name_cache
+
+
+def search_ingredient_names(query, limit=10):
+    """Ingredient names containing the query text, case-insensitive."""
+    query = (query or "").strip().lower()
+    if not query:
+        return []
+
+    matches = [name for name in list_all_ingredients() if query in name.lower()]
+    return matches[:limit]
 
 
 def get_recipe_details(recipe_id):

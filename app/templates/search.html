@@ -4,5 +4,69 @@
 
 {% block content %}
     <h1 class="page-heading">Search</h1>
-    <p>Search for recipes based on what's in your pantry.</p>
+    <p>Pick up to {{ max_items }} ingredients you have on hand, then see what you can make.</p>
+
+    {% if items %}
+        <ul class="ingredient-chips">
+            {% for item in items %}
+                <li class="chip">
+                    {{ item.name }}
+                    <form method="post" action="{{ url_for('pages.delete_pantry_item', item_id=item.id) }}">
+                        <button type="submit" class="chip-remove" aria-label="Remove {{ item.name }}">&times;</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <div class="ingredient-picker" data-max-items="{{ max_items }}" data-current-count="{{ items|length }}">
+        <form method="post" action="{{ url_for('pages.add_pantry_item') }}" id="add-ingredient-form">
+            <input
+                type="text"
+                name="name"
+                id="ingredient-input"
+                placeholder="Type an ingredient, e.g. chicken"
+                autocomplete="off"
+            >
+            <button type="submit" id="add-ingredient-button">Add</button>
+        </form>
+        <ul id="ingredient-suggestions" class="suggestions-dropdown"></ul>
+        <p id="max-items-message" class="max-items-message" {% if items|length < max_items %}hidden{% endif %}>
+            You can only pick {{ max_items }} ingredients at a time. Remove one to add another.
+        </p>
+    </div>
+
+    <hr>
+
+    {% if recipes %}
+        <div class="recipe-grid">
+            {% for recipe in recipes %}
+                <div class="recipe-card">
+                    {% if recipe.strMealThumb %}
+                        <img src="{{ recipe.strMealThumb }}" alt="{{ recipe.strMeal }}">
+                    {% endif %}
+                    <h2>{{ recipe.strMeal }}</h2>
+
+                    {% if recipe.idMeal in favorite_recipe_ids %}
+                        <button type="button" class="saved" disabled>Saved</button>
+                    {% else %}
+                        <form method="post" action="{{ url_for('pages.add_favorite') }}">
+                            <input type="hidden" name="recipe_id" value="{{ recipe.idMeal }}">
+                            <input type="hidden" name="title" value="{{ recipe.strMeal }}">
+                            <input type="hidden" name="image_url" value="{{ recipe.strMealThumb }}">
+                            <button type="submit">Save to favorites</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% elif items %}
+        <p>No recipes found that use all of these ingredients together.</p>
+    {% else %}
+        <p>Add ingredients above to see matching recipes.</p>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/ingredient-search.js') }}"></script>
 {% endblock %}
