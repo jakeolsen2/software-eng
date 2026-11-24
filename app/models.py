@@ -44,7 +44,7 @@ class PantryItem(db.Model):
 
     @classmethod
     def delete(cls, item_id):
-        item = cls.query.get(item_id)
+        item = db.session.get(cls, item_id)
         if item is None:
             return False
         db.session.delete(item)
@@ -90,7 +90,7 @@ class FavoriteRecipe(db.Model):
 
     @classmethod
     def delete(cls, favorite_id):
-        favorite = cls.query.get(favorite_id)
+        favorite = db.session.get(cls, favorite_id)
         if favorite is None:
             return False
         db.session.delete(favorite)
