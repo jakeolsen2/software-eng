@@ -38,15 +38,19 @@ Each prompt uses:
 | 6 | `06_pages.md` | Dashboard, pantry, search, and favorites pages |
 | 7 | `07_recipe_detail.md` | Clickable recipe cards and recipe detail view |
 | 8 | `08_pytest_suite.md` | Model, service, and route test coverage |
+| 9 | `09_srp_ocp_refactor.md` | Split models/mealdb/routes into SRP-focused files; add an OCP seam for the recipe provider |
 
 Run prompts in numeric order. Each one depends on the deliverables of the ones before it:
 the data layer (2) must exist before the service module (3); the service module and data
 layer must both exist before routes (4); routes must exist before any template work (5-7);
-and the full app (1-7) should exist before the test suite (8).
+the full app (1-7) should exist before the test suite (8); and the test suite (8) must exist
+before the refactor (9), since 9 is verified by that same suite still passing.
 
 ## Usage
 
 1. Open **00_master_context.md** and load its context at session start.
 2. Run **01_app_skeleton.md** to stand up the project skeleton.
 3. Run **02** through **07** in order, one prompt per increment.
-4. Run **08_pytest_suite.md** last, once the application itself is complete.
+4. Run **08_pytest_suite.md** once the application itself is complete.
+5. Run **09_srp_ocp_refactor.md** last, to split `models.py`, `mealdb.py`, and
+   `routes/pages.py` into focused files and verify nothing broke using the suite from 08.

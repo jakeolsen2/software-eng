@@ -1,9 +1,9 @@
 import pytest
 
-import app.mealdb as mealdb
 from app import create_app
 from app.config import Config
 from app.extensions import db
+from app.services import default_provider
 
 
 class TestConfig(Config):
@@ -32,8 +32,8 @@ def client(app):
 
 @pytest.fixture(autouse=True)
 def _clear_ingredient_cache():
-    # list_all_ingredients() caches its result at module level, which bleeds
-    # across tests if we don't reset it before each one runs.
-    mealdb._ingredient_name_cache = None
+    # list_all_ingredients() caches its result on the provider, which
+    # bleeds across tests if we don't reset it before each one runs.
+    default_provider._ingredient_name_cache = None
     yield
-    mealdb._ingredient_name_cache = None
+    default_provider._ingredient_name_cache = None

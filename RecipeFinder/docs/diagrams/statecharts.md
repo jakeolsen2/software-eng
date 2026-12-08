@@ -18,8 +18,9 @@ stateDiagram-v2
     Favorited --> Favorited: duplicate POST /favorites (created=False, flash "already in your favorites")
 ```
 
-Source: `FavoriteRecipe.add()` / `FavoriteRecipe.delete()` in `app/models.py`; routes
-`add_favorite` / `delete_favorite` in `app/routes/pages.py`.
+Source: `FavoriteRecipe.add()` / `FavoriteRecipe.delete()` in
+`app/models/favorite_recipe.py`; routes `add_favorite` / `delete_favorite` in
+`app/routes/favorites.py`.
 
 ## 2. Pantry Capacity (`PantryItem`)
 
@@ -38,8 +39,8 @@ stateDiagram-v2
     PartiallyFilled --> Empty: PantryItem.delete() (last item removed)
 ```
 
-Source: `PantryItem.add()` / `PantryItem.delete()` in `app/models.py`, which raises
-`PantryFullError` once `cls.query.count() >= MAX_ITEMS`.
+Source: `PantryItem.add()` / `PantryItem.delete()` in `app/models/pantry_item.py`, which
+raises `PantryFullError` once `cls.query.count() >= MAX_ITEMS`.
 
 ## 3. Search Request Outcome
 
@@ -62,5 +63,5 @@ stateDiagram-v2
     ApiErrorShown --> Idle: page rendered with empty results
 ```
 
-Source: `search_page()` and `search_by_pantry()` / `MealDBError` in
-`app/routes/pages.py` and `app/mealdb.py`.
+Source: `search_page()` in `app/routes/search.py`; `search_by_pantry()` in
+`app/services/pantry_search.py`; `MealDBError` in `app/services/exceptions.py`.

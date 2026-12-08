@@ -37,11 +37,11 @@ one level up, outside this source-code folder, at `../context/`.
 
 | # | Requirement | Location |
 |---|---|---|
-| 1 | Prompts | `../context/prompts/` (numbered `00`–`08` MoT prompts + `README.md`), generated from `../context/RecipeFinderReqPrompt.txt`, `../context/GUI_mockups.md`, and the meta-prompt `../context/promptForPromptGenRecipeFinder.txt` |
+| 1 | Prompts | `../context/prompts/` (numbered `00`–`09` MoT prompts + `README.md`), generated from `../context/RecipeFinderReqPrompt.txt`, `../context/GUI_mockups.md`, and the meta-prompt `../context/promptForPromptGenRecipeFinder.txt` |
 | 2 | Acceptance testcase execution, illustrated with screenshots | `docs/acceptance_testcases.md` (step-by-step table), images in `docs/screenshots/` |
-| 3 | UML class diagram | `docs/diagrams/classes_RecipeFinder.png` (and the raw `pyreverse`-generated `.dot` file alongside it), generated directly from `app/config.py`, `app/models.py`, `app/mealdb.py` |
+| 3 | UML class diagram | `docs/diagrams/classes_RecipeFinder.png`, generated directly from `app/config.py`, `app/models/`, `app/services/` via `pyreverse` |
 | 4 | System statechart diagrams | `docs/diagrams/statecharts.md` — favorite status, pantry capacity, and search request outcome, each traced to the route/model code driving it |
 | 5 | Textual description of structure and critical algorithms | `docs/system_structure.md` — module responsibilities plus the MealDB ingredient-intersection algorithm that works around the one-ingredient-per-call API limit |
 | 6 | Source code | This folder (`RecipeFinder/`) in its entirety |
 | 7 | API docs via javadoc | Not applicable — this project is Python, not Java |
-| 8 | Unit testcases for Model/Controller classes | `tests/test_models.py` (models), `tests/test_routes.py` (routes, Flask's equivalent of controllers), `tests/test_mealdb.py` (service layer) |
+| 8 | Unit testcases for Model/Controller classes | `tests/test_models.py` (models), `tests/test_routes.py` (routes, Flask's equivalent of controllers), `tests/test_recipe_service.py` (service layer) |

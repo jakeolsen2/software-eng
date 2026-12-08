@@ -1,6 +1,6 @@
 from unittest.mock import patch
 
-from app.mealdb import MealDBError
+from app.services import MealDBError
 
 
 def meal(meal_id, name="Teriyaki Chicken"):
@@ -86,7 +86,7 @@ def test_deleting_an_ingredient_that_isnt_there(client):
 # search
 
 def test_search_page_with_no_ingredients_doesnt_call_the_api(client):
-    with patch("app.routes.pages.search_by_pantry") as mocked:
+    with patch("app.routes.search.search_by_pantry") as mocked:
         response = client.get("/search")
 
         mocked.assert_not_called()
@@ -96,7 +96,7 @@ def test_search_page_with_no_ingredients_doesnt_call_the_api(client):
 def test_search_shows_recipe_cards_when_there_are_results(client):
     add_ingredient(client, "Chicken")
 
-    with patch("app.routes.pages.search_by_pantry", return_value=[meal("111")]):
+    with patch("app.routes.search.search_by_pantry", return_value=[meal("111")]):
         response = client.get("/search")
 
     body = response.get_data(as_text=True)
@@ -112,7 +112,7 @@ def test_search_marks_already_favorited_recipes_as_saved(client):
         follow_redirects=True,
     )
 
-    with patch("app.routes.pages.search_by_pantry", return_value=[meal("111")]):
+    with patch("app.routes.search.search_by_pantry", return_value=[meal("111")]):
         response = client.get("/search")
 
     body = response.get_data(as_text=True)
@@ -123,7 +123,7 @@ def test_search_marks_already_favorited_recipes_as_saved(client):
 def test_search_handles_the_api_going_down(client):
     add_ingredient(client, "Chicken")
 
-    with patch("app.routes.pages.search_by_pantry", side_effect=MealDBError("down for maintenance")):
+    with patch("app.routes.search.search_by_pantry", side_effect=MealDBError("down for maintenance")):
         response = client.get("/search")
 
     assert "Couldn" in response.get_data(as_text=True)
@@ -131,14 +131,14 @@ def test_search_handles_the_api_going_down(client):
 
 
 def test_ingredient_suggestions_endpoint(client):
-    with patch("app.routes.pages.search_ingredient_names", return_value=["Chicken", "Chicken Breast"]):
+    with patch("app.routes.pantry.search_ingredient_names", return_value=["Chicken", "Chicken Breast"]):
         response = client.get("/ingredients/suggestions?q=chick")
 
     assert response.get_json() == {"suggestions": ["Chicken", "Chicken Breast"]}
 
 
 def test_ingredient_suggestions_endpoint_fails_quietly(client):
-    with patch("app.routes.pages.search_ingredient_names", side_effect=MealDBError("down")):
+    with patch("app.routes.pantry.search_ingredient_names", side_effect=MealDBError("down")):
         response = client.get("/ingredients/suggestions?q=chick")
 
     assert response.status_code == 200
@@ -209,7 +209,7 @@ def test_recipe_detail_page(client):
         "strMeasure1": "500g",
     }
 
-    with patch("app.routes.pages.get_recipe_details", return_value=details):
+    with patch("app.routes.recipes.get_recipe_details", return_value=details):
         response = client.get("/recipes/111")
 
     body = response.get_data(as_text=True)
@@ -222,21 +222,21 @@ def test_recipe_detail_shows_saved_when_its_already_a_favorite(client):
     client.post("/favorites", data={"recipe_id": "111", "title": "Teriyaki Chicken"}, follow_redirects=True)
 
     details = {"idMeal": "111", "strMeal": "Teriyaki Chicken"}
-    with patch("app.routes.pages.get_recipe_details", return_value=details):
+    with patch("app.routes.recipes.get_recipe_details", return_value=details):
         response = client.get("/recipes/111")
 
     assert ">Saved<" in response.get_data(as_text=True)
 
 
 def test_recipe_detail_redirects_when_recipe_doesnt_exist(client):
-    with patch("app.routes.pages.get_recipe_details", return_value=None):
+    with patch("app.routes.recipes.get_recipe_details", return_value=None):
         response = client.get("/recipes/0", follow_redirects=True)
 
     assert "couldn" in response.get_data(as_text=True).lower()
 
 
 def test_recipe_detail_redirects_when_the_api_is_down(client):
-    with patch("app.routes.pages.get_recipe_details", side_effect=MealDBError("down")):
+    with patch("app.routes.recipes.get_recipe_details", side_effect=MealDBError("down")):
         response = client.get("/recipes/111", follow_redirects=True)
 
     assert response.status_code == 200
